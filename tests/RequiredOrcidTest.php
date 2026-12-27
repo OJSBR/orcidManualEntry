@@ -147,6 +147,34 @@ class RequiredOrcidTest extends PKPTestCase
         $this->assertSame([], $registration->checks);
     }
 
+    public function testABareIdReachesTheCheckOfTheCoreAsACompleteUrl(): void
+    {
+        $registration = new class () extends \PKP\user\form\RegistrationForm {
+            public array $checks = [];
+
+            public function __construct()
+            {
+            }
+
+            public function addCheck($check)
+            {
+                $this->checks[] = $check;
+            }
+        };
+        $this->plugin()->addUserOrcidCheck('registrationform::Constructor', [$registration]);
+        $check = $registration->checks[0];
+
+        // 3.5.0-7 refuses the bare iD after this check has run.
+        $registration->setData('orcid', '0000-0002-1825-0097');
+        $this->assertTrue($check->isValid());
+        $this->assertSame(self::ORCID, $registration->getData('orcid'));
+
+        // What is not an iD is refused and goes back to the page as it was typed.
+        $registration->setData('orcid', '0000-0002-1825-0098');
+        $this->assertFalse($check->isValid());
+        $this->assertSame('0000-0002-1825-0098', $registration->getData('orcid'));
+    }
+
     public function testSavingAContributorWithoutAnIdIsRefusedOnlyWhereItIsRequired(): void
     {
         $errors = [];

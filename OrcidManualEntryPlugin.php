@@ -825,9 +825,19 @@ class OrcidManualEntryPlugin extends GenericPlugin
             'orcid',
             'optional',
             'user.orcid.orcidInvalid',
-            function ($orcid) {
+            function ($orcid) use ($form) {
                 $normalized = self::normalizeOrcid($orcid);
-                return $normalized === '' || self::isValidOrcid($normalized);
+                if ($normalized === '') {
+                    return true;
+                }
+                if (!self::isValidOrcid($normalized)) {
+                    return false;
+                }
+                // Since 3.5.0-7 the registration form has a check of its own, which
+                // runs after this one and only takes the complete URL.
+                $form->setData('orcid', $normalized);
+
+                return true;
             }
         ));
 
