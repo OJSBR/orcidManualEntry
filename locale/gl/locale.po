@@ -12,7 +12,7 @@ msgid "plugins.generic.orcidManualEntry.displayName"
 msgstr "ORCID manual (editable)"
 
 msgid "plugins.generic.orcidManualEntry.description"
-msgstr "Restaura o campo ORCID editable cando a autenticación ORCID (OAuth) non está configurada, como nas versións anteriores de OJS: no formulario de autoría/colaboración, na páxina pública de rexistro e no perfil da persoa usuaria. Non ten efecto cando ORCID OAuth está activo."
+msgstr "Restaura o campo ORCID editable cando a autenticación ORCID (OAuth) non está configurada, como nas versións anteriores de OJS: no formulario de autoría/colaboración, na páxina pública de rexistro e no perfil da persoa usuaria. Con ORCID OAuth activo non ten efecto, agás que a revista permita que o seu equipo editor escriba o iD de quen non se autenticou."
 
 msgid "plugins.generic.orcidManualEntry.field.description"
 msgstr "Introduza o ORCID iD completo, no formato https://orcid.org/0000-0002-1825-0097 (ou só os 16 díxitos)."
@@ -21,7 +21,7 @@ msgid "plugins.generic.orcidManualEntry.error.duplicateOrcid"
 msgstr "Este ORCID iD xa está asignado a outro colaborador deste envío ({$name})."
 
 msgid "plugins.generic.orcidManualEntry.settings.intro"
-msgstr "Estas opcións só se aplican mentres a autenticación ORCID (OAuth) non estea configurada nesta revista."
+msgstr "As opcións seguintes só se aplican mentres a autenticación ORCID (OAuth) non estea configurada nesta revista."
 
 msgid "plugins.generic.orcidManualEntry.settings.area.where"
 msgstr "Onde aparece o campo"
@@ -58,3 +58,15 @@ msgstr "Os xestores da revista e os editores de sección quedan exentos"
 
 msgid "plugins.generic.orcidManualEntry.settings.editorsExempt.description"
 msgstr "Poden gardar un autor e completar un envío co iD aínda ausente. O rexistro público non entra: quen se rexistra aínda non ten papel na revista."
+
+msgid "plugins.generic.orcidManualEntry.field.typeLabel"
+msgstr "Ou escriba o ORCID iD"
+
+msgid "plugins.generic.orcidManualEntry.settings.area.withOAuth"
+msgstr "Coa autenticación ORCID (OAuth) activa"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth"
+msgstr "Permitir que as persoas xestoras da revista e editoras de sección escriban o iD dunha persoa colaboradora que non se autenticou"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth.description"
+msgstr "O iD escrito gárdase como non autenticado. Un iD autenticado pola persoa autora non se pode substituír á man e, se se autentica máis tarde, o iD autenticado substitúe o escrito. As persoas autoras, o rexistro público e o perfil seguen só coa autenticación."

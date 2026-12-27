@@ -12,7 +12,7 @@ msgid "plugins.generic.orcidManualEntry.displayName"
 msgstr "Manuelle ORCID (eingebbar)"
 
 msgid "plugins.generic.orcidManualEntry.description"
-msgstr "Stellt das eingebbare ORCID-Feld wieder her, wenn die ORCID-Authentifizierung (OAuth) nicht konfiguriert ist, wie in früheren OJS-Versionen: im Autoren-/Beitragendenformular, auf der öffentlichen Registrierungsseite und im Benutzerprofil. Ohne Wirkung, wenn ORCID OAuth aktiv ist."
+msgstr "Stellt das eingebbare ORCID-Feld wieder her, wenn die ORCID-Authentifizierung (OAuth) nicht konfiguriert ist, wie in früheren OJS-Versionen: im Autoren-/Beitragendenformular, auf der öffentlichen Registrierungsseite und im Benutzerprofil. Bei aktivem ORCID OAuth ohne Wirkung, es sei denn, die Zeitschrift erlaubt ihrer Redaktion, die iD nicht authentifizierter Beitragender einzugeben."
 
 msgid "plugins.generic.orcidManualEntry.field.description"
 msgstr "Geben Sie die vollständige ORCID iD im Format https://orcid.org/0000-0002-1825-0097 an (oder nur die 16 Ziffern)."
@@ -21,7 +21,7 @@ msgid "plugins.generic.orcidManualEntry.error.duplicateOrcid"
 msgstr "Diese ORCID iD ist bereits einem anderen Beitragenden dieser Einreichung zugeordnet ({$name})."
 
 msgid "plugins.generic.orcidManualEntry.settings.intro"
-msgstr "Diese Einstellungen gelten nur, solange die ORCID-Authentifizierung (OAuth) für diese Zeitschrift nicht eingerichtet ist."
+msgstr "Die folgenden Einstellungen gelten nur, solange die ORCID-Authentifizierung (OAuth) für diese Zeitschrift nicht eingerichtet ist."
 
 msgid "plugins.generic.orcidManualEntry.settings.area.where"
 msgstr "Wo das Feld erscheint"
@@ -58,3 +58,15 @@ msgstr "Zeitschriftenverwalter/innen und Rubrikredakteur/innen sind ausgenommen"
 
 msgid "plugins.generic.orcidManualEntry.settings.editorsExempt.description"
 msgstr "Sie können eine beitragende Person speichern und eine Einreichung abschließen, während die iD noch fehlt. Die öffentliche Registrierung ist nicht erfasst: wer sich registriert, hat noch keine Rolle in der Zeitschrift."
+
+msgid "plugins.generic.orcidManualEntry.field.typeLabel"
+msgstr "Oder die ORCID iD eingeben"
+
+msgid "plugins.generic.orcidManualEntry.settings.area.withOAuth"
+msgstr "Bei aktiver ORCID-Authentifizierung (OAuth)"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth"
+msgstr "Zeitschriftenverwaltung und Rubrikredaktion dürfen die iD von Beitragenden eingeben, die sich nicht authentifiziert haben"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth.description"
+msgstr "Die eingegebene iD wird als nicht authentifiziert gespeichert. Eine von der Autorin oder dem Autor authentifizierte iD kann nicht überschrieben werden; bei späterer Authentifizierung ersetzt sie die eingegebene. Für Autor/innen, Registrierung und Benutzerprofil gilt weiterhin nur die Authentifizierung."

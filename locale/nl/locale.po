@@ -12,7 +12,7 @@ msgid "plugins.generic.orcidManualEntry.displayName"
 msgstr "Handmatige ORCID (invulbaar)"
 
 msgid "plugins.generic.orcidManualEntry.description"
-msgstr "Herstelt het invulbare ORCID-veld wanneer ORCID-authenticatie (OAuth) niet is geconfigureerd, zoals in eerdere OJS-versies: in het formulier voor auteur/bijdrager, op de openbare registratiepagina en in het gebruikersprofiel. Heeft geen effect wanneer ORCID OAuth actief is."
+msgstr "Herstelt het invulbare ORCID-veld wanneer ORCID-authenticatie (OAuth) niet is geconfigureerd, zoals in eerdere OJS-versies: in het formulier voor auteur/bijdrager, op de openbare registratiepagina en in het gebruikersprofiel. Heeft geen effect wanneer ORCID OAuth actief is, tenzij het tijdschrift zijn redacteuren de iD laat typen van wie zich niet heeft geauthenticeerd."
 
 msgid "plugins.generic.orcidManualEntry.field.description"
 msgstr "Voer de volledige ORCID iD in, in de notatie https://orcid.org/0000-0002-1825-0097 (of alleen de 16 cijfers)."
@@ -21,7 +21,7 @@ msgid "plugins.generic.orcidManualEntry.error.duplicateOrcid"
 msgstr "Deze ORCID iD is al toegewezen aan een andere bijdrager van deze inzending ({$name})."
 
 msgid "plugins.generic.orcidManualEntry.settings.intro"
-msgstr "Deze instellingen gelden alleen zolang ORCID-authenticatie (OAuth) niet is ingesteld voor dit tijdschrift."
+msgstr "De onderstaande instellingen gelden alleen zolang ORCID-authenticatie (OAuth) niet is ingesteld voor dit tijdschrift."
 
 msgid "plugins.generic.orcidManualEntry.settings.area.where"
 msgstr "Waar het veld wordt getoond"
@@ -58,3 +58,15 @@ msgstr "Tijdschriftbeheerders en sectieredacteuren zijn vrijgesteld"
 
 msgid "plugins.generic.orcidManualEntry.settings.editorsExempt.description"
 msgstr "Zij kunnen een auteur opslaan en een inzending afronden terwijl de iD nog ontbreekt. De openbare registratie valt er niet onder: wie zich registreert heeft nog geen rol in het tijdschrift."
+
+msgid "plugins.generic.orcidManualEntry.field.typeLabel"
+msgstr "Of typ de ORCID iD"
+
+msgid "plugins.generic.orcidManualEntry.settings.area.withOAuth"
+msgstr "Terwijl ORCID-authenticatie (OAuth) actief is"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth"
+msgstr "Tijdschriftbeheerders en sectieredacteuren de iD laten typen van een bijdrager die zich niet heeft geauthenticeerd"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth.description"
+msgstr "De getypte iD wordt als niet-geauthenticeerd opgeslagen. Een door de auteur geauthenticeerde iD kan niet worden overschreven en vervangt de getypte iD wanneer de auteur zich later authenticeert. Voor auteurs, registratie en gebruikersprofiel blijft alleen authenticatie gelden."

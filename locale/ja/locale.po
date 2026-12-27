@@ -14,7 +14,7 @@ msgstr "手動ORCID（入力可）"
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.description"
-msgstr "ORCID（OAuth）認証が設定されていない場合に、以前の OJS と同じく入力可能な ORCID 項目を復活させます。対象は著者・寄稿者フォーム、公開登録ページ、利用者プロフィールです。ORCID OAuth が有効なときは何も変わりません。"
+msgstr "ORCID（OAuth）認証が設定されていない場合に、以前の OJS と同じく入力可能な ORCID 項目を復活させます。対象は著者・寄稿者フォーム、公開登録ページ、利用者プロフィールです。 With ORCID OAuth active it has no effect, unless the journal lets its editors type the iD of contributors who have not authenticated."
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.field.description"
@@ -26,7 +26,7 @@ msgstr "この ORCID iD は、この投稿の別の寄稿者（{$name}）にす�
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.settings.intro"
-msgstr "These settings apply only while ORCID (OAuth) authentication is not configured for this journal."
+msgstr "The settings below apply only while ORCID (OAuth) authentication is not configured for this journal."
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.settings.area.where"
@@ -75,3 +75,19 @@ msgstr "Journal managers and section editors are exempt"
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.settings.editorsExempt.description"
 msgstr "They can save a contributor and complete a submission with the iD still missing. Public registration is not covered: whoever registers holds no role in the journal yet."
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.field.typeLabel"
+msgstr "Or type the ORCID iD"
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.settings.area.withOAuth"
+msgstr "While ORCID authentication (OAuth) is on"
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth"
+msgstr "Let journal managers and section editors type the iD of a contributor who has not authenticated"
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth.description"
+msgstr "The typed iD is stored as unauthenticated. An iD the author authenticated cannot be typed over, and it replaces the typed one when the author authenticates later. Authors, registration and the user profile keep authentication only."

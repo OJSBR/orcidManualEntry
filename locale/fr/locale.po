@@ -12,7 +12,7 @@ msgid "plugins.generic.orcidManualEntry.displayName"
 msgstr "ORCID manuel (saisissable)"
 
 msgid "plugins.generic.orcidManualEntry.description"
-msgstr "Restaure le champ ORCID saisissable lorsque l'authentification ORCID (OAuth) n'est pas configurée, comme dans les versions précédentes d'OJS : dans le formulaire d'auteur/contributeur, sur la page d'inscription publique et dans le profil de l'utilisateur. Sans effet lorsque ORCID OAuth est actif."
+msgstr "Restaure le champ ORCID saisissable lorsque l'authentification ORCID (OAuth) n'est pas configurée, comme dans les versions précédentes d'OJS : dans le formulaire d'auteur/contributeur, sur la page d'inscription publique et dans le profil de l'utilisateur. Lorsque ORCID OAuth est actif, sans effet, sauf si la revue permet à ses rédacteurs de saisir l'iD des personnes non authentifiées."
 
 msgid "plugins.generic.orcidManualEntry.field.description"
 msgstr "Indiquez l'identifiant ORCID complet, au format https://orcid.org/0000-0002-1825-0097 (ou seulement les 16 chiffres)."
@@ -21,7 +21,7 @@ msgid "plugins.generic.orcidManualEntry.error.duplicateOrcid"
 msgstr "Cet iD ORCID est déjà attribué à un autre contributeur de cette soumission ({$name})."
 
 msgid "plugins.generic.orcidManualEntry.settings.intro"
-msgstr "Ces paramètres ne s'appliquent que tant que l'authentification ORCID (OAuth) n'est pas configurée pour cette revue."
+msgstr "Les paramètres ci-dessous ne s'appliquent que tant que l'authentification ORCID (OAuth) n'est pas configurée pour cette revue."
 
 msgid "plugins.generic.orcidManualEntry.settings.area.where"
 msgstr "Où le champ est affiché"
@@ -58,3 +58,15 @@ msgstr "Les directeurs de la revue et les rédacteurs de rubrique sont dispensé
 
 msgid "plugins.generic.orcidManualEntry.settings.editorsExempt.description"
 msgstr "Ils peuvent enregistrer un contributeur et achever une soumission alors que l'iD manque encore. L'inscription publique n'est pas concernée : la personne qui s'inscrit n'a encore aucun rôle dans la revue."
+
+msgid "plugins.generic.orcidManualEntry.field.typeLabel"
+msgstr "Ou saisissez l'ORCID iD"
+
+msgid "plugins.generic.orcidManualEntry.settings.area.withOAuth"
+msgstr "Lorsque l'authentification ORCID (OAuth) est active"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth"
+msgstr "Permettre aux gestionnaires de la revue et aux rédacteurs de rubrique de saisir l'iD d'un contributeur qui ne s'est pas authentifié"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth.description"
+msgstr "L'iD saisi est enregistré comme non authentifié. Un iD authentifié par l'auteur ne peut pas être remplacé à la main et, si l'auteur s'authentifie plus tard, l'iD authentifié remplace l'iD saisi. Les auteurs, l'inscription publique et le profil conservent uniquement l'authentification."

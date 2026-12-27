@@ -1,10 +1,10 @@
 # ORCID Manual Entry — OJS plugin
 
 [![OJS](https://img.shields.io/badge/OJS-3.5-brightgreen)](https://pkp.sfu.ca/ojs/)
-[![Version](https://img.shields.io/badge/version-5.0.0.0-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-5.1.0.0-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 
-**⬇️ Install package:** [OJS / OMP 3.5](https://github.com/OJSBR/orcidManualEntry/releases/download/5.0.0.0/orcidManualEntry-5.0.0.0.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OJS / OMP 3.5](https://github.com/OJSBR/orcidManualEntry/releases/download/5.1.0.0/orcidManualEntry-5.1.0.0.tar.gz) — or browse all [Releases](../../releases).
 
 A generic plugin for **Open Journal Systems (OJS)** that restores a **typeable (manual)
 ORCID field** — the behaviour from older OJS versions — for journals where **ORCID
@@ -16,7 +16,8 @@ the field: the **author/contributor form**, the **public user registration page*
 > approach remains **authenticated ORCID (OAuth)**, where the author signs in at ORCID and
 > the iD is verified at the source. A manually typed iD is unverified — it can be mistyped
 > or belong to someone else. Use this plugin only as a fallback while your journal cannot
-> enable ORCID OAuth; once you configure OAuth, the plugin goes inert and OJS takes over.
+> enable ORCID OAuth; once you configure OAuth, the plugin goes inert and OJS takes over,
+> unless the journal chooses to let its editors type the iD of who has not authenticated.
 > See [Why authenticated ORCID is recommended](#why-authenticated-orcid-is-recommended).
 
 > **Developed and maintained by [OJSBR](https://ojsbr.com).** See the
@@ -26,7 +27,7 @@ the field: the **author/contributor form**, the **public user registration page*
 
 | Application | Branch | Plugin release |
 |-------------|--------|----------------|
-| OJS 3.5.x and OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.0.0 |
+| OJS 3.5.x and OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.1.0.0 |
 
 Also applies to OJS 3.4.x, where the same core restriction was introduced.
 
@@ -49,8 +50,13 @@ need to record iDs. It is a pragmatic fallback, not a replacement for authentica
 
 ## What it does
 
-- Acts **only** when ORCID OAuth is **not** enabled for the context. If you configure OAuth
-  later, the plugin becomes inert and the core takes over the verified flow.
+- Acts when ORCID OAuth is **not** enabled for the context. If you configure OAuth later, the
+  plugin becomes inert and the core takes over the verified flow.
+- **Both ways side by side (since 5.1.0.0, off by default):** with OAuth on, a journal can let
+  its managers and section editors type the iD of a contributor who has none, next to the
+  core's own *Request verification* button. The typed iD is stored as **unauthenticated**; an iD
+  the author authenticated cannot be typed over; and when the author authenticates later, the
+  core replaces the typed one. Authors, registration and the profile keep authentication only.
 - Adds a plain **ORCID** text field to the contributor form (submission wizard and
   *Edit contributor*), to the **public registration page** and to **Profile → Identity**.
 - An iD recorded on the user account is copied by the core into the author metadata of the
@@ -78,11 +84,12 @@ need to record iDs. It is a pragmatic fallback, not a replacement for authentica
 
 ## Configuration
 
-**Settings → Website → Plugins → ORCID manual (digitável) → Settings.** Four boxes, and the
+**Settings → Website → Plugins → ORCID manual (digitável) → Settings.** The
 defaults keep the plugin behaving exactly as it did before 1.1.4.0:
 
 | Setting | Default | What it does |
 | --- | --- | --- |
+| Let journal managers and section editors type the iD of a contributor who has not authenticated | off | The only one that applies **while ORCID OAuth is on**. Useful where OAuth is enabled for the whole site and one journal still has to record iDs by hand. |
 | Show the ORCID field on the public registration page | on | Takes the field off that page without touching the profile, which always has it — otherwise nobody could ever record their own iD. |
 | Require it when a new user registers | off | An account is not created without a valid iD. |
 | Require it when an author or co-author is saved | off | A contributor is not saved without one, in the wizard and in *Edit contributor*. |
@@ -92,8 +99,9 @@ defaults keep the plugin behaving exactly as it did before 1.1.4.0:
 > **Upgrading from 1.1.4.0:** the exemption arrives **on**. A journal that had already made
 > the iD required and wants everybody held to it — editors included — has to untick that box.
 
-What also matters is the **guard**: the plugin only acts while ORCID OAuth is **off** for the
-context — with OAuth on, these settings do nothing and the core owns the field.
+What also matters is the **guard**: except for the first setting, the plugin only acts while
+ORCID OAuth is **off** for the context — with OAuth on, the others do nothing and the core owns
+the field.
 
 `OrcidManager::isEnabled()` reads `orcidEnabled` from the journal (or the site), and it does
 **not** check whether the credentials are usable. A journal left with ORCID enabled and
@@ -143,6 +151,12 @@ hooks close that gap, **without replacing any core template**:
    user (`RegistrationForm::execute()` only applies it when OAuth is on, and
    `IdentityForm::execute()` never applies it at all).
 
+With OAuth on and the first setting enabled, hooks 1 to 4 work differently, and only for whoever
+may type: the core's field stays, drawn by `field-orcid-typeable` (the core's `FieldOrcid` with a
+text input below it while the contributor has no iD); an empty value never removes an iD, because
+the core sends the same thing when nobody touched its field; and the error of the core is kept for
+an author who already authenticated.
+
 Requiring the iD adds one more hook, and reuses the ones above:
 
 8. Where the journal requires the iD, the field carries the same required mark as
@@ -167,7 +181,8 @@ core, and a context-enabled plugin is not loaded on that page.
   the field goes in the registration and profile forms, that other output is left alone, that the
   submitted value is escaped, that the output filter is named (Smarty names every closure filter
   "closure", so an unnamed one replaced another plugin's), that no core template is replaced and no
-  iD reaches the server log, and the 38 translations. From the OJS root:
+  iD reaches the server log, who may type while OAuth is on and what can never be typed over, and
+  the 38 translations. From the OJS root:
 
   ```bash
   lib/pkp/lib/vendor/bin/phpunit --configuration lib/pkp/tests/phpunit.xml --no-coverage "$PWD/plugins/generic/orcidManualEntry/tests"
@@ -195,6 +210,8 @@ core, and a context-enabled plugin is not loaded on that page.
   on each), also with the WhatsApp Contributor plugin adding its own field to the registration
   form. Earlier manual checks (1.1.x) also covered a new submission inheriting the account's iD,
   the contributor modal reopening with the stored iD, and the plugin going inert once OAuth is on.
+- Typing with OAuth on (5.1.0.0) was checked in a browser on OJS 3.5.0.7, as a manager, a section
+  editor and an author. The Cypress suite does not cover it yet.
 
 Tests are kept in the repository and are not part of the release package.
 
@@ -205,9 +222,7 @@ Tests are kept in the repository and are not part of the release package.
 
 ## AI use
 
-Generative AI (Claude Opus 5, by Anthropic) was used to write and run tests, improve the code and
-bring it in line with PKP standards. Every change is reviewed and tested by OJSBR, which is responsible
-for the published releases.
+Generative AI was used for testing and review.
 
 ## Contributing
 
@@ -232,7 +247,8 @@ do usuário**.
 > ORCID e o iD é verificado na fonte. Um iD digitado manualmente **não é verificado** — pode
 > ser digitado errado ou pertencer a outra pessoa. Use este plugin apenas como alternativa
 > temporária enquanto a revista não puder habilitar o ORCID OAuth; assim que o OAuth for
-> configurado, o plugin fica inerte e o OJS assume o controle.
+> configurado, o plugin fica inerte e o OJS assume o controle, a menos que a revista escolha
+> deixar os editores digitarem o iD de quem não se autenticou.
 
 > **Desenvolvido e mantido pela [OJSBR](https://ojsbr.com).**
 
@@ -240,7 +256,7 @@ do usuário**.
 
 | Aplicação | Branch | Release do plugin |
 |-----------|--------|-------------------|
-| OJS 3.5.x e OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 5.0.0.0 |
+| OJS 3.5.x e OMP 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(padrão)* | 5.1.0.0 |
 
 > A partir da 1.1.3.0 o mesmo pacote serve OJS e OMP. O antigo `orcidManualEntryOmp` está
 > arquivado; as releases dele continuam lá.
@@ -263,8 +279,14 @@ alternativa pragmática, não um substituto da autenticação.
 
 ### O que faz
 
-- Age **somente** quando o ORCID OAuth **não** está habilitado no contexto; se você
-  configurar o OAuth depois, o plugin fica inerte.
+- Age quando o ORCID OAuth **não** está habilitado no contexto; se você configurar o OAuth
+  depois, o plugin fica inerte.
+- **Os dois jeitos em paralelo (desde a 5.1.0.0, desligado por padrão):** com o OAuth ativo, a
+  revista pode deixar gestores e editores de seção digitarem o iD de um contribuidor que não tem
+  nenhum, ao lado do botão *Solicitar verificação* do núcleo. O iD digitado fica gravado como
+  **não autenticado**; o iD que o autor autenticou não pode ser trocado por digitação; e, se o
+  autor se autenticar depois, o núcleo substitui o digitado. Autores, cadastro público e perfil
+  continuam só com a autenticação.
 - Adiciona um campo de texto **ORCID** ao formulário de contribuidor (assistente de
   submissão e *Editar contribuidor*), à **tela pública de cadastro** e ao
   **Perfil → Identificação**.
@@ -291,11 +313,12 @@ em `plugins/generic/` (ficando `plugins/generic/orcidManualEntry/`). Depois ativ
 
 ### Configuração
 
-**Configurações → Website → Plugins → ORCID manual (digitável) → Configurações.** São quatro
-caixas, e o padrão mantém o plugin exatamente como era antes da 1.1.4.0:
+**Configurações → Website → Plugins → ORCID manual (digitável) → Configurações.**
+O padrão mantém o plugin exatamente como era antes da 1.1.4.0:
 
 | Opção | Padrão | O que faz |
 | --- | --- | --- |
+| Permitir que gestores da revista e editores de seção digitem o iD de um contribuidor que não se autenticou | desligada | A única que vale **com o ORCID OAuth ativo**. Útil onde o OAuth está ligado no portal inteiro e uma revista ainda precisa registrar iDs à mão. |
 | Exibir o campo ORCID na página pública de cadastro | ligada | Tira o campo daquela página sem mexer no perfil, que sempre o tem — senão ninguém conseguiria registrar o próprio iD. |
 | Exigir no cadastro de novo usuário | desligada | A conta não é criada sem um iD válido. |
 | Exigir no cadastro de autor ou coautor | desligada | O contribuidor não é salvo sem iD, no assistente e em *Editar contribuidor*. |
@@ -305,9 +328,9 @@ caixas, e o padrão mantém o plugin exatamente como era antes da 1.1.4.0:
 > **Quem vem da 1.1.4.0:** a isenção chega **ligada**. A revista que já exigia o iD e quer
 > todo mundo preso à regra — editores inclusive — precisa desmarcar essa caixa.
 
-O que também importa é a **guarda**: o plugin só age enquanto o ORCID OAuth estiver
-**desligado** no contexto — com o OAuth ligado essas opções não fazem nada e quem manda no
-campo é o núcleo.
+O que também importa é a **guarda**: fora a primeira opção, o plugin só age enquanto o ORCID
+OAuth estiver **desligado** no contexto — com o OAuth ligado as outras não fazem nada e quem
+manda no campo é o núcleo.
 
 O `OrcidManager::isEnabled()` lê o `orcidEnabled` da revista (ou do site) e **não** verifica
 se as credenciais prestam. Uma revista com o ORCID ligado e client id/secret de teste fica no
@@ -341,6 +364,9 @@ chama todo filtro closure de "closure" e um apagava o de outro plugin (o campo d
 Contributor, por exemplo). Verificado no OJS 3.5.0.3 e no OMP 3.5.0.3 com o ORCID OAuth desligado:
 37 testes de unidade e 12 de navegador em cada.
 
+A digitação com o OAuth ativo (5.1.0.0) foi conferida no navegador no OJS 3.5.0.7, como gestor,
+editor de seção e autor. O Cypress ainda não cobre essa parte.
+
 Os testes ficam no repositório e não fazem parte do pacote da release.
 
 ### Créditos e autoria
@@ -350,9 +376,7 @@ Os testes ficam no repositório e não fazem parte do pacote da release.
 
 ### Uso de IA
 
-Foi usada IA generativa (Claude Opus 5, da Anthropic) para escrever e rodar testes, melhorar o
-código e alinhá-lo aos padrões da PKP. Toda mudança é revisada e testada pela OJSBR, que responde pelas
-releases publicadas.
+IA generativa para testes e revisão.
 
 ### Licença
 

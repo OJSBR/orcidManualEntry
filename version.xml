@@ -12,7 +12,9 @@
   * registration page and in the user profile. The journal chooses where the
   * field is offered and where the iD is required — registering, saving a
   * contributor and completing a submission — and whether whoever runs the
-  * journal is left out of it. Manual entry is a fallback;
+  * journal is left out of it. With OAuth configured it does nothing, unless the
+  * journal lets its managers and section editors type the iD of a contributor who
+  * has not authenticated. Manual entry is a fallback;
   * authenticated ORCID (OAuth) remains the recommended approach.
   *
   * Plugin version information.
@@ -20,8 +22,8 @@
 <version>
 	<application>orcidManualEntry</application>
 	<type>plugins.generic</type>
-	<release>5.0.0.0</release>
-	<date>2026-11-26</date>
+	<release>5.1.0.0</release>
+	<date>2026-12-27</date>
 	<lazy-load>1</lazy-load>
 	<class>OrcidManualEntryPlugin</class>
 </version>

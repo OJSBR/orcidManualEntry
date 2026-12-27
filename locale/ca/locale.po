@@ -12,7 +12,7 @@ msgid "plugins.generic.orcidManualEntry.displayName"
 msgstr "ORCID manual (editable)"
 
 msgid "plugins.generic.orcidManualEntry.description"
-msgstr "Restaura el camp ORCID editable quan l'autenticació ORCID (OAuth) no està configurada, com a les versions anteriors de l'OJS: al formulari d'autoria/col·laboració, a la pàgina pública de registre i al perfil de l'usuari. No té cap efecte quan l'ORCID OAuth és actiu."
+msgstr "Restaura el camp ORCID editable quan l'autenticació ORCID (OAuth) no està configurada, com a les versions anteriors de l'OJS: al formulari d'autoria/col·laboració, a la pàgina pública de registre i al perfil de l'usuari. Amb l'ORCID OAuth actiu no té cap efecte, tret que la revista permeti que els seus editors escriguin l'iD de qui no s'ha autenticat."
 
 msgid "plugins.generic.orcidManualEntry.field.description"
 msgstr "Introduïu l'ORCID iD complet, en el format https://orcid.org/0000-0002-1825-0097 (o només els 16 dígits)."
@@ -21,7 +21,7 @@ msgid "plugins.generic.orcidManualEntry.error.duplicateOrcid"
 msgstr "Aquest ORCID iD ja està assignat a un altre col·laborador d'aquesta tramesa ({$name})."
 
 msgid "plugins.generic.orcidManualEntry.settings.intro"
-msgstr "Aquestes opcions només s'apliquen mentre l'autenticació ORCID (OAuth) no estigui configurada en aquesta revista."
+msgstr "Les opcions següents només s'apliquen mentre l'autenticació ORCID (OAuth) no estigui configurada en aquesta revista."
 
 msgid "plugins.generic.orcidManualEntry.settings.area.where"
 msgstr "On es mostra el camp"
@@ -58,3 +58,15 @@ msgstr "Els gestors de la revista i els editors de secció queden exempts"
 
 msgid "plugins.generic.orcidManualEntry.settings.editorsExempt.description"
 msgstr "Poden desar un autor i completar una tramesa amb l'iD encara absent. El registre públic no hi entra: qui es registra encara no té cap rol a la revista."
+
+msgid "plugins.generic.orcidManualEntry.field.typeLabel"
+msgstr "O escriviu l'ORCID iD"
+
+msgid "plugins.generic.orcidManualEntry.settings.area.withOAuth"
+msgstr "Amb l'autenticació ORCID (OAuth) activa"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth"
+msgstr "Permet que els gestors de la revista i els editors de secció escriguin l'iD d'un col·laborador que no s'ha autenticat"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth.description"
+msgstr "L'iD escrit es desa com a no autenticat. Un iD autenticat per l'autor no es pot substituir a mà i, si l'autor s'autentica més tard, l'iD autenticat substitueix l'escrit. Els autors, el registre públic i el perfil continuen només amb l'autenticació."

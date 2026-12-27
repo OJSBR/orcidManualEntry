@@ -14,7 +14,7 @@ msgstr "Manuell ORCID (skrivbar)"
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.description"
-msgstr "Gjenoppretter det skrivbare ORCID-feltet når ORCID-autentisering (OAuth) ikke er konfigurert, slik det var i tidligere OJS-versjoner: i skjemaet for forfatter/bidragsyter, på den offentlige registreringssiden og i brukerprofilen. Har ingen virkning når ORCID OAuth er aktiv."
+msgstr "Gjenoppretter det skrivbare ORCID-feltet når ORCID-autentisering (OAuth) ikke er konfigurert, slik det var i tidligere OJS-versjoner: i skjemaet for forfatter/bidragsyter, på den offentlige registreringssiden og i brukerprofilen. With ORCID OAuth active it has no effect, unless the journal lets its editors type the iD of contributors who have not authenticated."
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.field.description"
@@ -26,7 +26,7 @@ msgstr "Denne ORCID-iD-en er allerede tildelt en annen bidragsyter til dette man
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.settings.intro"
-msgstr "These settings apply only while ORCID (OAuth) authentication is not configured for this journal."
+msgstr "The settings below apply only while ORCID (OAuth) authentication is not configured for this journal."
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.settings.area.where"
@@ -75,3 +75,19 @@ msgstr "Journal managers and section editors are exempt"
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.settings.editorsExempt.description"
 msgstr "They can save a contributor and complete a submission with the iD still missing. Public registration is not covered: whoever registers holds no role in the journal yet."
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.field.typeLabel"
+msgstr "Or type the ORCID iD"
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.settings.area.withOAuth"
+msgstr "While ORCID authentication (OAuth) is on"
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth"
+msgstr "Let journal managers and section editors type the iD of a contributor who has not authenticated"
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth.description"
+msgstr "The typed iD is stored as unauthenticated. An iD the author authenticated cannot be typed over, and it replaces the typed one when the author authenticates later. Authors, registration and the user profile keep authentication only."

@@ -14,7 +14,7 @@ msgstr "手动 ORCID（可输入）"
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.description"
-msgstr "当未配置 ORCID（OAuth）认证时，恢复可手动输入的 ORCID 字段，与早期 OJS 版本一致：作者/贡献者表单、公开注册页面和用户个人资料。启用 ORCID OAuth 时不产生任何影响。"
+msgstr "当未配置 ORCID（OAuth）认证时，恢复可手动输入的 ORCID 字段，与早期 OJS 版本一致：作者/贡献者表单、公开注册页面和用户个人资料。 With ORCID OAuth active it has no effect, unless the journal lets its editors type the iD of contributors who have not authenticated."
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.field.description"
@@ -26,7 +26,7 @@ msgstr "此 ORCID iD 已分配给本稿件的另一位贡献者（{$name}）。"
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.settings.intro"
-msgstr "These settings apply only while ORCID (OAuth) authentication is not configured for this journal."
+msgstr "The settings below apply only while ORCID (OAuth) authentication is not configured for this journal."
 
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.settings.area.where"
@@ -75,3 +75,19 @@ msgstr "Journal managers and section editors are exempt"
 #, fuzzy
 msgid "plugins.generic.orcidManualEntry.settings.editorsExempt.description"
 msgstr "They can save a contributor and complete a submission with the iD still missing. Public registration is not covered: whoever registers holds no role in the journal yet."
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.field.typeLabel"
+msgstr "Or type the ORCID iD"
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.settings.area.withOAuth"
+msgstr "While ORCID authentication (OAuth) is on"
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth"
+msgstr "Let journal managers and section editors type the iD of a contributor who has not authenticated"
+
+#, fuzzy
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth.description"
+msgstr "The typed iD is stored as unauthenticated. An iD the author authenticated cannot be typed over, and it replaces the typed one when the author authenticates later. Authors, registration and the user profile keep authentication only."

@@ -21,6 +21,12 @@
 	{csrf}
 	{include file="controllers/notification/inPlaceNotification.tpl" notificationId="orcidManualEntrySettingsNotification"}
 
+	{fbvFormArea id="orcidManualEntryWithOAuth" title="plugins.generic.orcidManualEntry.settings.area.withOAuth"}
+		{fbvFormSection list=true description="plugins.generic.orcidManualEntry.settings.typeWithOAuth.description"}
+			{fbvElement type="checkbox" id="typeWithOAuth" name="typeWithOAuth" checked=$typeWithOAuth label="plugins.generic.orcidManualEntry.settings.typeWithOAuth"}
+		{/fbvFormSection}
+	{/fbvFormArea}
+
 	<p class="pkp_help">{translate key="plugins.generic.orcidManualEntry.settings.intro"}</p>
 
 	{fbvFormArea id="orcidManualEntryWhere" title="plugins.generic.orcidManualEntry.settings.area.where"}

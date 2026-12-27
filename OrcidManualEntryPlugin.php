@@ -19,8 +19,13 @@
  * and the contributor edit endpoint drops the ORCID from the parameters before
  * saving.
  *
- * This plugin acts ONLY when ORCID OAuth is NOT configured for the context, and
- * only through hooks: no core template is replaced.
+ * This plugin acts when ORCID OAuth is NOT configured for the context, and only
+ * through hooks: no core template is replaced. With OAuth configured it stays
+ * out of the way, unless the journal turns on `typeWithOAuth`: then, and only in
+ * the contributor form, whoever runs the journal can type the iD of a contributor
+ * who has none, next to the core's own "request verification" button. An iD typed
+ * there is stored as unauthenticated; an authenticated one is never touched, and
+ * the core replaces a typed iD when the author authenticates.
  *
  * a) Submission contributor (ContributorForm), clearing four barriers:
  *   1) Form::config::before  -> adds a typeable 'orcid' field;
@@ -50,9 +55,11 @@
 
 namespace APP\plugins\generic\orcidManualEntry;
 
+use APP\author\Author;
 use APP\core\Application;
 use APP\facades\Repo;
 use APP\notification\NotificationManager;
+use PKP\components\forms\FieldOrcid;
 use PKP\components\forms\FieldText;
 use PKP\components\forms\publication\ContributorForm;
 use PKP\core\JSONMessage;
@@ -79,6 +86,12 @@ class OrcidManualEntryPlugin extends GenericPlugin
     public const FIELD_COMPONENT = 'field-orcid-manual';
 
     /**
+     * The one used while ORCID OAuth is on: the core's own ORCID field, plus an
+     * input for the iD while the contributor has none.
+     */
+    public const FIELD_COMPONENT_WITH_OAUTH = 'field-orcid-typeable';
+
+    /**
      * The journal settings and what they do when nothing was saved yet: the
      * field is offered everywhere, as in earlier versions of this plugin, and
      * nothing is required until a journal asks for it.
@@ -89,6 +102,7 @@ class OrcidManualEntryPlugin extends GenericPlugin
         'requireOnContributor' => false,
         'requireOnSubmit' => false,
         'editorsExempt' => true,
+        'typeWithOAuth' => false,
     ];
 
     /**
@@ -236,6 +250,33 @@ class OrcidManualEntryPlugin extends GenericPlugin
     }
 
     /**
+     * Whether the person making the request may type an iD although ORCID OAuth is
+     * on: only where the journal allowed it, and only whoever runs the journal.
+     * Everybody else, authors included, keeps the core's authentication as the
+     * only way.
+     */
+    public function canTypeWithOAuth(): bool
+    {
+        $request = Application::get()->getRequest();
+        $contextId = $request->getContext()?->getId();
+        if ($contextId === null || !$this->getFlag($contextId, 'typeWithOAuth')) {
+            return false;
+        }
+        $user = $request->getUser();
+
+        return $user && ($user->hasRole(self::EXEMPT_ROLES, $contextId)
+            || $user->hasRole([Role::ROLE_ID_SITE_ADMIN], Application::SITE_CONTEXT_ID));
+    }
+
+    /**
+     * Whether the iD of this contributor came from the author signing in at ORCID.
+     */
+    public static function isAuthenticated(?Author $author): bool
+    {
+        return $author !== null && ($author->hasVerifiedOrcid() || !empty($author->getData('orcidAccessToken')));
+    }
+
+    /**
      * @copydoc Plugin::getActions()
      */
     public function getActions($request, $actionArgs)
@@ -335,11 +376,10 @@ class OrcidManualEntryPlugin extends GenericPlugin
     }
 
     /**
-     * The plugin only acts while ORCID OAuth is NOT configured. With OAuth on,
-     * the core handles FieldOrcid and the verification flow, and this plugin
-     * stays inert.
+     * With ORCID OAuth configured the core handles FieldOrcid and the verification
+     * flow, and this plugin stays inert except for what canTypeWithOAuth() allows.
      */
-    private function orcidOAuthActive(): bool
+    protected function orcidOAuthActive(): bool
     {
         $context = Application::get()->getRequest()->getContext();
         return OrcidManager::isEnabled($context);
@@ -357,6 +397,12 @@ class OrcidManualEntryPlugin extends GenericPlugin
             return Hook::CONTINUE;
         }
         if ($this->orcidOAuthActive()) {
+            // The field is the core's: only the component that draws it changes.
+            $field = $form->getField('orcid');
+            if ($field instanceof FieldOrcid && $this->canTypeWithOAuth()) {
+                $field->component = self::FIELD_COMPONENT_WITH_OAUTH;
+                $field->description = __('plugins.generic.orcidManualEntry.field.description');
+            }
             return Hook::CONTINUE;
         }
         // Do not add it twice when the config is built more than once.
@@ -402,7 +448,7 @@ class OrcidManualEntryPlugin extends GenericPlugin
      */
     public function addFieldComponent($hookName, $args): bool
     {
-        if ($this->orcidOAuthActive()) {
+        if ($this->orcidOAuthActive() && !$this->canTypeWithOAuth()) {
             return Hook::CONTINUE;
         }
 
@@ -413,11 +459,23 @@ class OrcidManualEntryPlugin extends GenericPlugin
             return Hook::CONTINUE;
         }
 
+        // The text of the input shown next to the core's own field (ORCID OAuth on).
+        $data = json_encode(
+            ['typeLabel' => __('plugins.generic.orcidManualEntry.field.typeLabel')],
+            JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR
+        );
+        $templateMgr->addJavaScript('orcidManualEntryData', "window.orcidManualEntry = {$data};", [
+            'inline' => true,
+            'priority' => PKPTemplateManager::STYLE_SEQUENCE_LATE,
+            'contexts' => ['backend'],
+        ]);
+
         $baseUrl = Application::get()->getRequest()->getBaseUrl() . '/' . $this->getPluginPath();
 
         $templateMgr->addJavaScript(
             'orcidManualEntry',
-            "{$baseUrl}/js/orcidManualEntry.js",
+            // The time of the file keeps browsers from using the one of an older version.
+            "{$baseUrl}/js/orcidManualEntry.js?v=" . (int) @filemtime(__DIR__ . '/js/orcidManualEntry.js'),
             [
                 'priority' => PKPTemplateManager::STYLE_SEQUENCE_LAST,
                 'contexts' => ['backend'],
@@ -439,7 +497,7 @@ class OrcidManualEntryPlugin extends GenericPlugin
     public function allowManualOrcid($hookName, $args): bool
     {
         if ($this->orcidOAuthActive()) {
-            return Hook::CONTINUE;
+            return $this->allowTypedOrcidWithOAuth($args);
         }
 
         // Whoever runs the journal can be left out of the requirement.
@@ -468,7 +526,49 @@ class OrcidManualEntryPlugin extends GenericPlugin
             }
             // Empty field: no ORCID to store, drop any ORCID error.
             unset($args[0]['orcid']);
-        } elseif (self::isValidOrcid($normalized)) {
+
+            return Hook::CONTINUE;
+        }
+
+        return $this->acceptOrRefuse($args, $normalized);
+    }
+
+    /**
+     * The same barrier with ORCID OAuth on, where the core still owns the field.
+     *
+     * An empty value says nothing here: the application turns an empty string into
+     * null, which is also what the core's field sends when nobody touched it. So
+     * it never removes an iD -- the core has a button for that. And an iD the
+     * author authenticated is never replaced by a typed one, even if the author
+     * did it after the form was opened: the error of the core stays.
+     *
+     * @param array $args [&$errors, $author, $props]
+     */
+    private function allowTypedOrcidWithOAuth(array $args): bool
+    {
+        self::$hasPending = false;
+        self::$pendingOrcid = null;
+
+        $normalized = self::normalizeOrcid($args[2]['orcid'] ?? '');
+        if ($normalized === '' || !$this->canTypeWithOAuth() || self::isAuthenticated($args[1] ?? null)) {
+            return Hook::CONTINUE;
+        }
+        self::$hasPending = true;
+        self::$pendingOrcid = $normalized;
+
+        return $this->acceptOrRefuse($args, $normalized);
+    }
+
+    /**
+     * What is asked of every typed iD: format, check digit and not belonging to
+     * another contributor of the same publication.
+     *
+     * @param array $args [&$errors, $author, $props]
+     */
+    private function acceptOrRefuse(array $args, string $normalized): bool
+    {
+        $props = $args[2] ?? [];
+        if (self::isValidOrcid($normalized)) {
             // Valid format. Before letting it through, refuse an iD that already
             // belongs to another contributor of the SAME publication: the core
             // does not check this, and two authors with the same ORCID go
@@ -484,8 +584,10 @@ class OrcidManualEntryPlugin extends GenericPlugin
             // Drop the core block and the format error on the raw value.
             unset($args[0]['orcid']);
         } else {
-            // Invalid value: keep only the invalid ORCID message.
+            // Invalid value: keep only the invalid ORCID message, and nothing to store.
             $args[0]['orcid'] = [__('user.orcid.orcidInvalid')];
+            self::$hasPending = false;
+            self::$pendingOrcid = null;
         }
 
         return Hook::CONTINUE;
@@ -496,7 +598,7 @@ class OrcidManualEntryPlugin extends GenericPlugin
      */
     public function applyOrcidOnAdd($hookName, $args): bool
     {
-        if ($this->orcidOAuthActive() || !self::$hasPending) {
+        if (!self::$hasPending) {
             return Hook::CONTINUE;
         }
         $author = $args[0];
@@ -520,7 +622,12 @@ class OrcidManualEntryPlugin extends GenericPlugin
      */
     public function applyOrcidOnEdit($hookName, $args): bool
     {
-        if ($this->orcidOAuthActive() || !self::$hasPending) {
+        if (!self::$hasPending) {
+            return Hook::CONTINUE;
+        }
+        // Nothing typed ever replaces an iD the author authenticated.
+        if ($this->orcidOAuthActive() && self::isAuthenticated($args[1])) {
+            self::$hasPending = false;
             return Hook::CONTINUE;
         }
         $newAuthor = $args[0];
@@ -531,6 +638,15 @@ class OrcidManualEntryPlugin extends GenericPlugin
                 '[orcidManualEntry] Removing the ORCID of contributor %d (the field was submitted empty).',
                 (int) $newAuthor->getId()
             ));
+        }
+
+        // The authentication belongs to the iD the author signed in with, not to
+        // whatever is typed in its place.
+        if (self::isAuthenticated($args[1]) && self::orcidId((string) $currentOrcid) !== self::orcidId((string) self::$pendingOrcid)) {
+            $newAuthor->setOrcidVerified(false);
+            foreach (['orcidAccessToken', 'orcidAccessScope', 'orcidRefreshToken', 'orcidAccessExpiresOn'] as $name) {
+                $newAuthor->setData($name, null);
+            }
         }
 
         $newAuthor->setData('orcid', self::$pendingOrcid);

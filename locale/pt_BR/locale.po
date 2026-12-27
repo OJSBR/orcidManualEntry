@@ -12,7 +12,7 @@ msgid "plugins.generic.orcidManualEntry.displayName"
 msgstr "ORCID manual (digitável)"
 
 msgid "plugins.generic.orcidManualEntry.description"
-msgstr "Restaura o campo ORCID digitável quando a autenticação ORCID (OAuth) não está configurada, como nas versões anteriores do OJS: no formulário de autor/contribuidor, no cadastro público de usuário e no perfil do usuário. Sem efeito quando o ORCID OAuth está ativo."
+msgstr "Restaura o campo ORCID digitável quando a autenticação ORCID (OAuth) não está configurada, como nas versões anteriores do OJS: no formulário de autor/contribuidor, no cadastro público de usuário e no perfil do usuário. Com o ORCID OAuth ativo não tem efeito, a menos que a revista permita que seus editores digitem o iD de quem não se autenticou."
 
 msgid "plugins.generic.orcidManualEntry.field.description"
 msgstr "Informe o iD ORCID completo, no formato https://orcid.org/0000-0002-1825-0097 (ou apenas os 16 dígitos)."
@@ -21,7 +21,7 @@ msgid "plugins.generic.orcidManualEntry.error.duplicateOrcid"
 msgstr "Este ORCID iD já está atribuído a outro contribuidor desta submissão ({$name})."
 
 msgid "plugins.generic.orcidManualEntry.settings.intro"
-msgstr "Estas opções valem apenas enquanto a autenticação ORCID (OAuth) não estiver configurada nesta revista."
+msgstr "As opções abaixo valem apenas enquanto a autenticação ORCID (OAuth) não estiver configurada nesta revista."
 
 msgid "plugins.generic.orcidManualEntry.settings.area.where"
 msgstr "Onde o campo aparece"
@@ -58,3 +58,15 @@ msgstr "Gestores da revista e editores de seção ficam isentos"
 
 msgid "plugins.generic.orcidManualEntry.settings.editorsExempt.description"
 msgstr "Eles podem gravar um autor e concluir uma submissão com o iD ainda faltando. O cadastro público não entra: quem se cadastra ainda não tem papel na revista."
+
+msgid "plugins.generic.orcidManualEntry.field.typeLabel"
+msgstr "Ou digite o ORCID iD"
+
+msgid "plugins.generic.orcidManualEntry.settings.area.withOAuth"
+msgstr "Com a autenticação ORCID (OAuth) ativa"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth"
+msgstr "Permitir que gestores da revista e editores de seção digitem o iD de um contribuidor que não se autenticou"
+
+msgid "plugins.generic.orcidManualEntry.settings.typeWithOAuth.description"
+msgstr "O iD digitado fica gravado como não autenticado. Um iD autenticado pelo autor não pode ser trocado por digitação e, se o autor se autenticar depois, o iD autenticado substitui o digitado. Autores, cadastro público e perfil continuam só com a autenticação."

@@ -6,7 +6,8 @@
  *
  * @brief Registers the `field-orcid-manual` form field, a plain text input that
  *        also understands the `orcid` prop the core sets when it opens the
- *        contributor edit modal.
+ *        contributor edit modal, and `field-orcid-typeable`, the one used while
+ *        ORCID OAuth is on.
  *
  * ContributorsListPanel.openEditModal() copies the fetched contributor onto the
  * form fields, but it special-cases the field named `orcid`:
@@ -88,6 +89,74 @@
 					this.localeKey
 				);
 			}
+		},
+	});
+
+	/**
+	 * `field-orcid-typeable`: used while ORCID OAuth is on and the journal lets
+	 * whoever runs it type an iD. It is the core's FieldOrcid, untouched, with a
+	 * text input below it for as long as the contributor has no iD. With an iD,
+	 * authenticated or not, only the core's field is shown, with its own delete
+	 * button; deleting there brings the input back.
+	 *
+	 * The two share the value of the field: in the "add contributor" form the core
+	 * sends the word below to ask for the verification email, and typing an iD
+	 * takes its place.
+	 */
+	var REQUEST_VERIFICATION = 'shouldRequestVerification';
+	// Unlike the text field, the core registers this one only under its global name.
+	var fieldOrcid = pkp.registry.getComponent('PkpFieldOrcid');
+	var vue = pkp.modules && pkp.modules.vue;
+
+	if (!fieldOrcid || !fieldOrcid.render || !vue) {
+		if (window.console && console.error) {
+			console.error(
+				'[orcidManualEntry] The core "PkpFieldOrcid" component is missing; ' +
+					'the ORCID field cannot be typed.'
+			);
+		}
+		return;
+	}
+
+	pkp.registry.registerComponent('field-orcid-typeable', {
+		name: 'FieldOrcidTypeable',
+		extends: fieldOrcid,
+		methods: {
+			typeOrcid: function (name, prop, value, localeKey) {
+				if (!this.hasAuthor && value) {
+					this.verificationRequested = false;
+				}
+				this.$emit('change', name, prop, value, localeKey);
+			},
+		},
+		render: function () {
+			var self = this;
+			var children = [
+				vue.h('div', {key: 'core'}, [fieldOrcid.render.apply(this, arguments)]),
+			];
+
+			if (!this.hasOrcid) {
+				children.push(
+					vue.h(fieldText, {
+						key: 'typed',
+						name: this.name,
+						formId: this.formId,
+						groupId: this.groupId,
+						label: (window.orcidManualEntry || {}).typeLabel || 'ORCID iD',
+						description: this.description,
+						value: this.value === REQUEST_VERIFICATION ? '' : this.value || '',
+						allErrors: this.allErrors,
+						primaryLocale: this.primaryLocale,
+						locales: this.locales,
+						onChange: this.typeOrcid,
+						onSetErrors: function (name, errors, localeKey) {
+							self.$emit('set-errors', name, errors, localeKey);
+						},
+					})
+				);
+			}
+
+			return vue.h('div', {class: 'pkpFormField orcidManualEntryTypeable'}, children);
 		},
 	});
 })();
